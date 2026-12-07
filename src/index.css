@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-olive: #798568;
+  --color-forest: #29392D;
+  --color-sage: #A5AE98;
+  --color-offwhite: #F7F7F3;
+  --color-charcoal: #222222;
+  --color-lightgrey: #E5E7E0;
+
+  --font-display: "Space Grotesk", "Manrope", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F7F7F3;
+    color: #222222;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Subtle editorial paper grain overlay */
+.editorial-grain {
+  background-image: radial-gradient(rgba(34, 34, 34, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Outlined display stroke for layered hero depth */
+.hero-name-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(247, 247, 243, 0.72);
+}
+
+@media (min-width: 768px) {
+  .hero-name-stroke {
+    -webkit-text-stroke: 2px rgba(247, 247, 243, 0.75);
+  }
+}
+
+/* Smooth reveal animation */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Print stylesheet for the Résumé modal */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible;
+  }
+  #printable-resume {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 24px;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
