@@ -1,14 +1,16 @@
 import React, { useRef } from 'react';
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowUpRight, Cpu, Database, Layers, Workflow } from 'lucide-react';
 import { ABOUT_COPY } from '../data/portfolioData';
 import { EASE_EDITORIAL } from '../lib/motion';
 import { MaskedReveal, OrganicOliveShape, Reveal } from './MotionPrimitives';
+import aboutPortraitImg from '../assets/images/garvi-about.jpg';
 
 const PILLAR_ICONS = [Layers, Cpu, Database, Workflow];
 
 const AboutPortrait3D: React.FC = () => {
   const cardRef = useRef<HTMLDivElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
 
@@ -20,6 +22,7 @@ const AboutPortrait3D: React.FC = () => {
   const floatOffsetY = useTransform(rotateX, (v) => v * -1.8);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (shouldReduceMotion) return;
     const rect = cardRef.current?.getBoundingClientRect();
     if (!rect) return;
     const px = (e.clientX - rect.left) / rect.width;
@@ -51,7 +54,7 @@ const AboutPortrait3D: React.FC = () => {
       {/* Decorative Editorial Orbital Seal */}
       <motion.div
         aria-hidden="true"
-        animate={{ rotate: 360 }}
+        animate={shouldReduceMotion ? undefined : { rotate: 360 }}
         transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
         className="hidden sm:flex items-center justify-center absolute -bottom-8 -left-10 w-24 h-24 rounded-full border border-dashed border-[#798568]/50 text-[#798568] z-0"
       >
@@ -88,7 +91,7 @@ const AboutPortrait3D: React.FC = () => {
           className="relative z-10 overflow-hidden bg-[#EFECE4] border border-[#222222]/15 shadow-[0_20px_50px_rgba(34,34,34,0.16)]"
         >
           <img
-            src="/images/garvi-about.jpg"
+            src={aboutPortraitImg}
             alt="Garvi Yadav portrait"
             loading="lazy"
             className="w-full h-auto block"
@@ -101,7 +104,7 @@ const AboutPortrait3D: React.FC = () => {
           className="hidden sm:block absolute -top-3 -left-3 sm:-left-5 z-30"
         >
           <motion.div
-            animate={{ y: [0, -4, 0] }}
+            animate={shouldReduceMotion ? undefined : { y: [0, -4, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
             className="flex items-center gap-2 px-3 py-1.5 bg-[#FFFFFF]/95 backdrop-blur-md border border-[#798568]/30 shadow-lg font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#29392D]"
           >
@@ -116,7 +119,7 @@ const AboutPortrait3D: React.FC = () => {
           className="absolute -bottom-3 right-0 sm:-right-4 z-30"
         >
           <motion.div
-            animate={{ y: [0, 4, 0] }}
+            animate={shouldReduceMotion ? undefined : { y: [0, 4, 0] }}
             transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut' }}
             className="px-3.5 py-2 bg-[#29392D] text-[#F7F7F3] border border-[#A5AE98]/40 shadow-xl font-mono-tech text-[10px] uppercase tracking-[0.16em]"
           >
@@ -130,11 +133,16 @@ const AboutPortrait3D: React.FC = () => {
 
 export const AboutSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
-  const watermarkY = useTransform(scrollYProgress, [0, 1], [35, -35]);
+  const watermarkY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    shouldReduceMotion ? [0, 0] : [35, -35],
+  );
 
   return (
     <section

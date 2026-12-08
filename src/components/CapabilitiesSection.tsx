@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { CAPABILITIES } from '../data/portfolioData';
 import { EASE_EDITORIAL } from '../lib/motion';
 import { MaskedReveal, Reveal } from './MotionPrimitives';
 
 const CapabilityVisual: React.FC<{ number: string }> = ({ number }) => {
+  const shouldReduceMotion = useReducedMotion();
+
   switch (number) {
     case '01':
       return (
@@ -19,7 +21,7 @@ const CapabilityVisual: React.FC<{ number: string }> = ({ number }) => {
             stroke="#798568"
             strokeWidth="1.6"
             strokeDasharray="4 4"
-            animate={{ strokeDashoffset: [0, -16] }}
+            animate={shouldReduceMotion ? undefined : { strokeDashoffset: [0, -16] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }}
           />
           <rect x="118" y="14" width="76" height="42" fill="#29392D" />
@@ -42,7 +44,7 @@ const CapabilityVisual: React.FC<{ number: string }> = ({ number }) => {
             cy="66"
             r="30"
             fill="#29392D"
-            animate={{ scale: [1, 1.05, 1] }}
+            animate={shouldReduceMotion ? undefined : { scale: [1, 1.05, 1] }}
             transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
           />
           <text x="126" y="70" fontSize="10" fontFamily="monospace" fill="#F7F7F3">LLM</text>
@@ -83,7 +85,7 @@ const CapabilityVisual: React.FC<{ number: string }> = ({ number }) => {
             stroke="#798568"
             strokeWidth="2.2"
             strokeDasharray="4 4"
-            animate={{ strokeDashoffset: [0, -16] }}
+            animate={shouldReduceMotion ? undefined : { strokeDashoffset: [0, -16] }}
             transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
           />
           <polygon points="192,40 256,14 256,40" fill="#A5AE98" fillOpacity="0.35" />
@@ -117,6 +119,7 @@ const CapabilityVisual: React.FC<{ number: string }> = ({ number }) => {
 
 export const CapabilitiesSection: React.FC = () => {
   const [activeIdx, setActiveIdx] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
   const activeCap = CAPABILITIES[activeIdx];
 
   return (
@@ -127,7 +130,7 @@ export const CapabilitiesSection: React.FC = () => {
       {/* Subtle Organic Ambient Ring */}
       <motion.div
         aria-hidden="true"
-        animate={{ rotate: 360 }}
+        animate={shouldReduceMotion ? undefined : { rotate: 360 }}
         transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
         className="pointer-events-none hidden lg:block absolute -right-40 -top-40 w-[520px] h-[520px] rounded-full border border-[#A5AE98]/12"
       />

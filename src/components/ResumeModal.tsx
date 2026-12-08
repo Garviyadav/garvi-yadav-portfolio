@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, Printer, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import resumePdfUrl from '../assets/Garvi-Yadav-Resume.pdf';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -60,7 +61,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   Print / Save PDF
                 </button>
                 <a
-                  href="/Garvi-Yadav-Resume.pdf"
+                  href={resumePdfUrl}
                   download="Garvi-Yadav-Resume.pdf"
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#F7F7F3]/35 hover:bg-[#F7F7F3] hover:text-[#29392D] font-mono-tech text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
                 >

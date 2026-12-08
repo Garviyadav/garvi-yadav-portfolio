@@ -1,9 +1,10 @@
 import React, { useRef } from 'react';
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowDownRight, Download, Mail } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { GitHubIcon, LinkedInIcon } from './Icons';
 import { EASE_EDITORIAL } from '../lib/motion';
+import heroPortraitImg from '../assets/images/garvi-portrait.png';
 
 interface HeroSectionProps {
   onOpenResume: () => void;
@@ -11,14 +12,15 @@ interface HeroSectionProps {
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
   const heroStageRef = useRef<HTMLDivElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: heroStageRef,
     offset: ['start start', 'end start'],
   });
 
-  const nameY = useTransform(scrollYProgress, [0, 1], [0, 28]);
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -18]);
+  const nameY = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? 0 : 28]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? 0 : -18]);
 
   // Cursor-reactive parallax depth on portrait & QR badge
   const cursorRawX = useMotionValue(0);
@@ -29,6 +31,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
   const badgeShiftY = useTransform(portraitShiftY, (v) => v * -1.4);
 
   const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (shouldReduceMotion) return;
     const rect = heroStageRef.current?.getBoundingClientRect();
     if (!rect) return;
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
@@ -113,7 +116,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
               >
                 <motion.img
                   style={{ y: portraitShiftY }}
-                  src="/images/garvi-portrait.png"
+                  src={heroPortraitImg}
                   alt="Garvi Yadav portrait merged with GARVI typography"
                   className="w-full h-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(25,36,27,0.28)]"
                 />

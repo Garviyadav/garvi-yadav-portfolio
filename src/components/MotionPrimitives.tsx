@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { EASE_EDITORIAL } from '../lib/motion';
 
 export const ScrollProgressBar: React.FC = () => {
@@ -64,12 +64,14 @@ export const OrganicOliveShape: React.FC<{
   className?: string;
   variant?: 'leaf' | 'arch' | 'orb';
 }> = ({ className = '', variant = 'leaf' }) => {
+  const shouldReduceMotion = useReducedMotion();
+
   if (variant === 'arch') {
     return (
       <motion.svg
         viewBox="0 0 420 420"
         aria-hidden="true"
-        animate={{ y: [0, -10, 0], rotate: [0, 1.5, 0] }}
+        animate={shouldReduceMotion ? undefined : { y: [0, -10, 0], rotate: [0, 1.5, 0] }}
         transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
         className={`pointer-events-none select-none ${className}`}
       >
@@ -94,7 +96,7 @@ export const OrganicOliveShape: React.FC<{
       <motion.svg
         viewBox="0 0 360 360"
         aria-hidden="true"
-        animate={{ scale: [1, 1.04, 1], rotate: [0, -3, 0] }}
+        animate={shouldReduceMotion ? undefined : { scale: [1, 1.04, 1], rotate: [0, -3, 0] }}
         transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}
         className={`pointer-events-none select-none ${className}`}
       >
@@ -117,7 +119,7 @@ export const OrganicOliveShape: React.FC<{
     <motion.svg
       viewBox="0 0 460 460"
       aria-hidden="true"
-      animate={{ y: [0, 12, 0], rotate: [0, -2, 0] }}
+      animate={shouldReduceMotion ? undefined : { y: [0, 12, 0], rotate: [0, -2, 0] }}
       transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
       className={`pointer-events-none select-none ${className}`}
     >

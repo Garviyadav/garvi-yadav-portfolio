@@ -1,7 +1,9 @@
 import React, { useRef, useState } from 'react';
-import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import type { ProjectItem } from '../data/portfolioData';
 import { EASE_EDITORIAL } from '../lib/motion';
+import traceHerPreviewImg from '../assets/images/trace-her-ai-preview.jpg';
+import packetLookPreviewImg from '../assets/images/packetlook-preview.jpg';
 
 interface ProjectMockupProps {
   project: ProjectItem;
@@ -10,6 +12,7 @@ interface ProjectMockupProps {
 
 const LaptopFrame: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const sheenX = useMotionValue(50);
@@ -23,6 +26,7 @@ const LaptopFrame: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const glareBg = useMotionTemplate`radial-gradient(circle at ${smoothSheenX}% ${smoothSheenY}%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 72%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (shouldReduceMotion) return;
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
     const px = (e.clientX - rect.left) / rect.width;
@@ -109,6 +113,8 @@ const PhoneCompanionFrame: React.FC<{
   project: ProjectItem;
   side: 'left' | 'right';
 }> = ({ project, side }) => {
+  const shouldReduceMotion = useReducedMotion();
+
   const renderMobileScreen = () => {
     switch (project.visualTheme) {
       case 'lavender':
@@ -237,10 +243,10 @@ const PhoneCompanionFrame: React.FC<{
   return (
     <motion.div
       aria-hidden="true"
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
-      animate={{ y: [0, -6, 0] }}
+      animate={shouldReduceMotion ? undefined : { y: [0, -6, 0] }}
       transition={{
         y: { duration: 4.8, repeat: Infinity, ease: 'easeInOut' },
         opacity: { duration: 0.65, ease: EASE_EDITORIAL },
@@ -266,7 +272,7 @@ const TraceHerScreen: React.FC = () => (
     </div>
     <div className="flex-1 flex items-center justify-center bg-[#FCF9FA] px-1">
       <img
-        src="/images/trace-her-ai-preview.jpg"
+        src={traceHerPreviewImg}
         alt="TRACE HER AI digital evidence continuity application preview"
         loading="lazy"
         className="w-full h-full object-contain object-center block"
@@ -286,7 +292,7 @@ const PacketLookScreen: React.FC = () => (
     </div>
     <div className="flex-1 flex items-center justify-center bg-[#F2F2EE] px-1">
       <img
-        src="/images/packetlook-preview.jpg"
+        src={packetLookPreviewImg}
         alt="PacketLook network traffic analysis Streamlit application preview"
         loading="lazy"
         className="w-full h-full object-contain object-center block"
