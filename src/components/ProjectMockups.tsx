@@ -5,6 +5,7 @@ import { EASE_EDITORIAL } from '../lib/motion';
 
 interface ProjectMockupProps {
   project: ProjectItem;
+  align?: 'left' | 'right';
 }
 
 const LaptopFrame: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -46,7 +47,7 @@ const LaptopFrame: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ perspective: 1300 }}
-      className="relative w-full py-2 sm:py-4 select-none"
+      className="relative w-full py-2 sm:py-3 select-none"
     >
       <motion.div
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
@@ -54,7 +55,7 @@ const LaptopFrame: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.7, ease: EASE_EDITORIAL }}
-        className="relative mx-auto w-[94%] sm:w-[92%]"
+        className="relative mx-auto w-[92%] sm:w-[90%]"
       >
         {/* MacBook Lid + Matte Black Bezel */}
         <div className="relative bg-[#151514] rounded-t-[14px] sm:rounded-t-[20px] p-[7px] sm:p-[11px] pb-[9px] sm:pb-[13px] shadow-[0_18px_45px_rgba(34,34,34,0.18)] ring-1 ring-[#C9C1B3]/45">
@@ -69,8 +70,6 @@ const LaptopFrame: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           {/* 16:10 Display Screen Viewport */}
           <div className="relative w-full aspect-[16/10] bg-[#111311] rounded-[6px] sm:rounded-[9px] overflow-hidden">
             <div className="w-full h-full overflow-hidden">{children}</div>
-
-            {/* Cursor-reactive subtle glass reflection sheen */}
             <motion.div
               aria-hidden="true"
               style={{ background: glareBg }}
@@ -84,29 +83,178 @@ const LaptopFrame: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
         {/* Champagne-Silver Unibody Base */}
         <div
-          className="relative -mx-[4%] w-[108%] h-[12px] sm:h-[17px] rounded-b-[10px] sm:rounded-b-[14px] rounded-t-[2px] shadow-[0_14px_26px_rgba(34,34,34,0.22)]"
+          className="relative -mx-[4%] w-[108%] h-[12px] sm:h-[16px] rounded-b-[10px] sm:rounded-b-[14px] rounded-t-[2px] shadow-[0_14px_26px_rgba(34,34,34,0.22)]"
           style={{
             background:
               'linear-gradient(180deg, #E5DFD4 0%, #D1C9BA 45%, #B0A797 85%, #8F8779 100%)',
           }}
         >
-          {/* Centered Thumb Opening Indent */}
           <div
             aria-hidden="true"
             className="absolute top-0 left-1/2 -translate-x-1/2 w-[15%] h-[4px] sm:h-[6px] rounded-b-full bg-gradient-to-b from-[#968E80] to-[#B9B0A1] shadow-inner"
           />
-
-          {/* Subtle Left/Right Aluminum Side Highlights */}
           <div className="absolute inset-x-3 top-[1px] h-[1px] bg-[#F7F7F3]/55" />
         </div>
 
-        {/* Soft Grounding Chassis Shadow */}
         <div
           aria-hidden="true"
           className="mx-auto -mt-1 w-[94%] h-4 rounded-full bg-[#222222]/20 blur-md"
         />
       </motion.div>
     </div>
+  );
+};
+
+const PhoneCompanionFrame: React.FC<{
+  project: ProjectItem;
+  side: 'left' | 'right';
+}> = ({ project, side }) => {
+  const renderMobileScreen = () => {
+    switch (project.visualTheme) {
+      case 'lavender':
+        return (
+          <div className="w-full h-full bg-[#FCF9FA] text-[#222222] p-2.5 flex flex-col justify-between">
+            <div>
+              <div className="font-mono-tech text-[7px] uppercase tracking-wider text-[#5A1E37]">
+                DECE MOBILE
+              </div>
+              <div className="font-display font-bold text-[10px] leading-tight mt-0.5 text-[#2B0E1A]">
+                Evidence Vault
+              </div>
+              <div className="mt-2 space-y-1.5">
+                <div className="p-1.5 bg-[#EFE6EA] text-[7px] leading-tight">
+                  <span className="block font-mono-tech text-[#5A1E37]">SHA-256 SEALED</span>
+                  Timeline entry verified
+                </div>
+                <div className="p-1.5 bg-white border border-[#222222]/10 text-[7px] leading-tight">
+                  <span className="block font-mono-tech text-[#798568]">AES-256</span>
+                  Continuity graph active
+                </div>
+              </div>
+            </div>
+            <div className="py-1 bg-[#4B162C] text-white text-center font-mono-tech text-[7px] uppercase">
+              Open Vault
+            </div>
+          </div>
+        );
+      case 'dark-cyber':
+        return (
+          <div className="w-full h-full bg-[#121613] text-[#E5E7E0] p-2.5 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between font-mono-tech text-[7px] text-emerald-300">
+                <span>PACKETLOOK</span>
+                <span>LIVE</span>
+              </div>
+              <div className="mt-2 space-y-1 font-mono-tech text-[7px]">
+                <div className="p-1.5 bg-[#1B241D] border-l-2 border-[#798568]">
+                  TCP 443 · TLSv1.3
+                </div>
+                <div className="p-1.5 bg-[#1B241D] border-l-2 border-[#A5AE98]">
+                  UDP 53 · DNS OK
+                </div>
+                <div className="p-1.5 bg-[#1B241D] border-l-2 border-emerald-400">
+                  ICMP 08 · TRACE
+                </div>
+              </div>
+            </div>
+            <div className="p-1.5 bg-[#29392D] text-[7px] font-mono-tech text-[#F7F7F3]">
+              GEMINI FORENSICS ✓
+            </div>
+          </div>
+        );
+      case 'financial':
+        return (
+          <div className="w-full h-full bg-[#F7F7F3] text-[#222222] p-2.5 flex flex-col justify-between">
+            <div>
+              <div className="font-mono-tech text-[7px] text-[#798568]">BTC-USD EVAL</div>
+              <div className="font-display text-lg font-bold text-[#29392D] mt-0.5">9.22%</div>
+              <div className="font-mono-tech text-[7px] text-[#222222]/70">Prophet MAPE</div>
+              <svg viewBox="0 0 100 40" className="w-full h-10 mt-1.5">
+                <path
+                  d="M4 32 L24 26 L44 28 L64 16 L80 18 L96 8"
+                  fill="none"
+                  stroke="#29392D"
+                  strokeWidth="2"
+                />
+              </svg>
+            </div>
+            <div className="font-mono-tech text-[6.5px] text-[#798568] border-t border-[#222222]/10 pt-1">
+              ARIMA · SARIMA · PROPHET
+            </div>
+          </div>
+        );
+      case 'saas':
+        return (
+          <div className="w-full h-full bg-white text-[#222222] p-2.5 flex flex-col justify-between">
+            <div>
+              <div className="font-mono-tech text-[7px] text-[#798568]">MATCH SCORE</div>
+              <div className="font-display text-xl font-bold text-[#29392D] mt-0.5">86%</div>
+              <div className="mt-2 space-y-1 font-mono-tech text-[7px]">
+                <div className="px-1.5 py-1 bg-[#E5E7E0] text-[#29392D]">React / Node ✓</div>
+                <div className="px-1.5 py-1 bg-[#E5E7E0] text-[#29392D]">Python / NLP ✓</div>
+                <div className="px-1.5 py-1 border border-dashed border-[#798568] text-[#798568]">
+                  Docker (Gap)
+                </div>
+              </div>
+            </div>
+            <div className="font-mono-tech text-[6.5px] uppercase text-[#798568]">
+              IN DEVELOPMENT
+            </div>
+          </div>
+        );
+      case 'agentic':
+        return (
+          <div className="w-full h-full bg-[#1C231D] text-[#F7F7F3] p-2.5 flex flex-col justify-between">
+            <div>
+              <div className="font-mono-tech text-[7px] text-[#A5AE98]">AGENTFLOW</div>
+              <div className="mt-2 space-y-1.5 font-mono-tech text-[7px]">
+                <div className="p-1.5 bg-[#252F27]">01 Planner · Done</div>
+                <div className="p-1.5 bg-[#252F27] text-emerald-300">02 Research · Live</div>
+                <div className="p-1.5 bg-[#252F27] text-[#A5AE98]">03 Verifier · Wait</div>
+              </div>
+            </div>
+            <div className="font-mono-tech text-[6.5px] text-[#A5AE98]">CONCEPT GRAPH</div>
+          </div>
+        );
+      default:
+        return (
+          <div className="w-full h-full bg-[#F7F7F3] text-[#222222] p-2.5 flex flex-col justify-between">
+            <div>
+              <div className="font-mono-tech text-[7px] text-[#798568]">DOCUMIND RAG</div>
+              <div className="mt-2 p-1.5 bg-[#29392D] text-[#F7F7F3] text-[7px] leading-snug">
+                Cited passage §3.2 · Similarity 0.91
+              </div>
+              <div className="mt-1.5 p-1.5 bg-white border border-[#222222]/10 text-[7px] leading-snug">
+                Grounded response ready.
+              </div>
+            </div>
+            <div className="font-mono-tech text-[6.5px] text-[#798568]">CONCEPT UI</div>
+          </div>
+        );
+    }
+  };
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 'some' }}
+      animate={{ y: [0, -6, 0] }}
+      transition={{
+        y: { duration: 4.8, repeat: Infinity, ease: 'easeInOut' },
+        opacity: { duration: 0.65, ease: EASE_EDITORIAL },
+      }}
+      className={`pointer-events-none absolute -bottom-3 sm:-bottom-4 z-30 w-[104px] sm:w-[136px] aspect-[9/18.5] bg-[#181817] rounded-[18px] sm:rounded-[24px] p-[5px] sm:p-[6px] shadow-[0_22px_45px_rgba(24,33,26,0.34)] ring-1 ring-[#D4CDC0]/55 ${
+        side === 'left' ? 'left-0 sm:-left-3' : 'right-0 sm:-right-3'
+      }`}
+    >
+      {/* Dynamic Island Notch */}
+      <div className="mx-auto mb-1 w-[36%] h-[6px] sm:h-[8px] rounded-full bg-[#0C0C0B]" />
+      <div className="w-full h-[calc(100%-10px)] rounded-[13px] sm:rounded-[17px] overflow-hidden bg-white">
+        {renderMobileScreen()}
+      </div>
+    </motion.div>
   );
 };
 
@@ -388,7 +536,7 @@ const DocuMindScreen: React.FC = () => (
   </div>
 );
 
-export const ProjectMockup: React.FC<ProjectMockupProps> = ({ project }) => {
+export const ProjectMockup: React.FC<ProjectMockupProps> = ({ project, align = 'right' }) => {
   let screen: React.ReactNode;
   switch (project.visualTheme) {
     case 'lavender':
@@ -411,5 +559,20 @@ export const ProjectMockup: React.FC<ProjectMockupProps> = ({ project }) => {
       break;
   }
 
-  return <LaptopFrame>{screen}</LaptopFrame>;
+  return (
+    <div className="relative px-1 sm:px-4 pb-5">
+      {/* Organic Olive Backdrop Accent Behind Hardware */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute -top-6 bottom-2 w-[78%] rounded-[48px] bg-gradient-to-br from-[#798568]/16 via-[#A5AE98]/14 to-[#E6E1D5]/30 border border-[#798568]/15 ${
+          align === 'left' ? 'left-0' : 'right-0'
+        }`}
+      />
+
+      <LaptopFrame>{screen}</LaptopFrame>
+
+      {/* Floating Companion Smartphone Mockup */}
+      <PhoneCompanionFrame project={project} side={align === 'left' ? 'right' : 'left'} />
+    </div>
+  );
 };

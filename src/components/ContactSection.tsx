@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { AlertCircle, ArrowUpRight, Check, Copy, MapPin, Phone, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { GitHubIcon, LinkedInIcon } from './Icons';
-import { Reveal } from './MotionPrimitives';
+import { MaskedReveal, OrganicOliveShape, Reveal } from './MotionPrimitives';
 
 interface ContactSectionProps {
   onOpenResume: () => void;
@@ -83,11 +83,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-28 lg:py-32 bg-[#F7F7F3] border-b border-[#222222]/12">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-14 border-b border-[#222222]/12">
-          <div className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#798568]">
-            06 // GET IN TOUCH
+    <section
+      id="contact"
+      className="relative py-20 sm:py-28 lg:py-36 bg-gradient-to-b from-[#F7F7F3] to-[#EFECE4]/80 border-b border-[#222222]/12 overflow-hidden"
+    >
+      <OrganicOliveShape
+        variant="leaf"
+        className="hidden lg:block absolute -right-28 bottom-0 w-[440px] h-[440px]"
+      />
+
+      <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-14 sm:mb-20 border-b border-[#798568]/25">
+          <div className="inline-flex items-center gap-3 font-mono-tech text-xs uppercase tracking-[0.18em] text-[#798568]">
+            <span className="w-2 h-2 rounded-full bg-[#798568]" />
+            <span>06 // GET IN TOUCH</span>
           </div>
           <div className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.15em] text-[#29392D]">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -97,27 +106,38 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Editorial Pitch */}
-          <Reveal className="lg:col-span-6 space-y-8">
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.04] text-[#222222]">
-              Let’s engineer something meaningful.
-            </h2>
+          <div className="lg:col-span-6 space-y-8">
+            <div className="space-y-1">
+              <MaskedReveal>
+                <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.04] text-[#29392D]">
+                  Let’s engineer
+                </h2>
+              </MaskedReveal>
+              <MaskedReveal delay={0.1}>
+                <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.04] text-[#798568]">
+                  something meaningful.
+                </h2>
+              </MaskedReveal>
+            </div>
 
-            <p className="text-base sm:text-lg text-[#222222]/78 leading-relaxed max-w-xl">
-              Open to Software Engineer, Full Stack Developer, and AI Engineer opportunities,
-              technical collaborations, and teams building scalable software and applied AI
-              products globally.
-            </p>
+            <Reveal delay={0.12}>
+              <p className="text-base sm:text-lg text-[#222222]/78 leading-relaxed max-w-xl">
+                Open to Software Engineer, Full Stack Developer, and AI Engineer opportunities,
+                technical collaborations, and teams building scalable software and applied AI
+                products globally.
+              </p>
+            </Reveal>
 
             {/* Direct Channels */}
-            <div className="space-y-4 pt-2">
-              <div className="p-5 bg-[#E5E7E0]/55 border border-[#222222]/12 flex flex-wrap items-center justify-between gap-4">
+            <Reveal delay={0.16} className="space-y-4 pt-2">
+              <div className="p-5 bg-white border border-[#798568]/30 flex flex-wrap items-center justify-between gap-4 shadow-sm">
                 <div>
                   <div className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#798568]">
                     Direct Email
                   </div>
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="font-display font-semibold text-base sm:text-lg text-[#222222] hover:text-[#29392D] mt-0.5 inline-block"
+                    className="font-display font-semibold text-base sm:text-lg text-[#29392D] hover:text-[#798568] mt-0.5 inline-block transition-colors"
                   >
                     {PROFILE.email}
                   </a>
@@ -127,9 +147,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#F7F7F3] border border-[#222222]/20 hover:border-[#29392D] font-mono-tech text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#EFECE4] border border-[#798568]/30 hover:border-[#29392D] font-mono-tech text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-700" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
                   {copied ? 'Copied' : 'Copy'}
                 </motion.button>
               </div>
@@ -137,7 +161,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <a
                   href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-                  className="p-4 bg-white border border-[#222222]/12 hover:border-[#29392D] transition-colors flex items-center gap-3"
+                  className="p-4 bg-white border border-[#798568]/25 hover:border-[#29392D] transition-colors flex items-center gap-3"
                 >
                   <Phone className="w-4 h-4 text-[#798568] shrink-0" />
                   <div>
@@ -149,7 +173,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                     </div>
                   </div>
                 </a>
-                <div className="p-4 bg-white border border-[#222222]/12 flex items-center gap-3">
+                <div className="p-4 bg-white border border-[#798568]/25 flex items-center gap-3">
                   <MapPin className="w-4 h-4 text-[#798568] shrink-0" />
                   <div>
                     <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#798568]">
@@ -169,7 +193,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 border border-[#222222]/20 hover:bg-[#29392D] hover:text-[#F7F7F3] hover:border-[#29392D] font-mono-tech text-xs uppercase tracking-[0.14em] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-white border border-[#798568]/30 hover:bg-[#29392D] hover:text-[#F7F7F3] hover:border-[#29392D] font-mono-tech text-xs uppercase tracking-[0.14em] transition-colors"
                 >
                   <GitHubIcon className="w-4 h-4" />
                   GitHub
@@ -182,7 +206,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                   href={PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 border border-[#222222]/20 hover:bg-[#29392D] hover:text-[#F7F7F3] hover:border-[#29392D] font-mono-tech text-xs uppercase tracking-[0.14em] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-white border border-[#798568]/30 hover:bg-[#29392D] hover:text-[#F7F7F3] hover:border-[#29392D] font-mono-tech text-xs uppercase tracking-[0.14em] transition-colors"
                 >
                   <LinkedInIcon className="w-4 h-4" />
                   LinkedIn
@@ -194,17 +218,21 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={onOpenResume}
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#E5E7E0] hover:bg-[#798568] hover:text-[#F7F7F3] font-mono-tech text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#798568]/20 text-[#29392D] border border-[#798568]/35 hover:bg-[#29392D] hover:text-[#F7F7F3] font-mono-tech text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer"
                 >
                   View Original Résumé
                 </motion.button>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
 
-          {/* Right Inquiry Form */}
-          <Reveal delay={0.12} className="lg:col-span-6">
-            <div className="bg-white border border-[#222222]/15 p-6 sm:p-9">
+          {/* Right Inquiry Form with Architectural Olive Offset Frame */}
+          <Reveal delay={0.14} className="lg:col-span-6 relative">
+            <div
+              aria-hidden="true"
+              className="hidden sm:block absolute -inset-3 translate-x-2 translate-y-2 bg-[#798568]/15 border border-[#798568]/25 -z-0"
+            />
+            <div className="relative z-10 bg-white border border-[#798568]/35 p-6 sm:p-9 shadow-[0_24px_60px_rgba(41,57,45,0.08)]">
               {submitted ? (
                 <div className="py-12 text-center space-y-4">
                   <div className="w-12 h-12 rounded-full bg-[#29392D] text-[#F7F7F3] flex items-center justify-center mx-auto">
@@ -233,8 +261,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#798568] pb-3 border-b border-[#222222]/10">
-                    Direct Message // Recruitment &amp; Collaboration
+                  <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#798568] pb-3 border-b border-[#E6E1D5]">
+                    <span>Direct Message // Formspree</span>
+                    <span className="text-[#29392D]/60">TLS Encrypted</span>
                   </div>
 
                   {errorMsg && (
@@ -259,7 +288,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Recruiter or Engineer Name"
-                        className="w-full px-3.5 py-2.5 bg-[#F7F7F3] border border-[#222222]/18 text-sm focus:outline-none focus:border-[#29392D]"
+                        className="w-full px-3.5 py-2.5 bg-[#F7F7F3] border border-[#798568]/25 text-sm focus:outline-none focus:border-[#29392D]"
                       />
                     </div>
                     <div>
@@ -273,7 +302,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@company.com"
-                        className="w-full px-3.5 py-2.5 bg-[#F7F7F3] border border-[#222222]/18 text-sm focus:outline-none focus:border-[#29392D]"
+                        className="w-full px-3.5 py-2.5 bg-[#F7F7F3] border border-[#798568]/25 text-sm focus:outline-none focus:border-[#29392D]"
                       />
                     </div>
                   </div>
@@ -286,7 +315,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                       name="topic"
                       value={topic}
                       onChange={(e) => setTopic(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-[#F7F7F3] border border-[#222222]/18 text-sm focus:outline-none focus:border-[#29392D]"
+                      className="w-full px-3.5 py-2.5 bg-[#F7F7F3] border border-[#798568]/25 text-sm focus:outline-none focus:border-[#29392D]"
                     >
                       <option>Full Stack / AI Engineering Role</option>
                       <option>Software Engineering Internship</option>
@@ -306,7 +335,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Share details about the engineering role, project scope, or team..."
-                      className="w-full px-3.5 py-2.5 bg-[#F7F7F3] border border-[#222222]/18 text-sm focus:outline-none focus:border-[#29392D] resize-y"
+                      className="w-full px-3.5 py-2.5 bg-[#F7F7F3] border border-[#798568]/25 text-sm focus:outline-none focus:border-[#29392D] resize-y"
                     />
                   </div>
 

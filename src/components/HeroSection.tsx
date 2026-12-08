@@ -1,6 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
-import { ArrowDownRight, Download, Mail, Upload } from 'lucide-react';
+import { ArrowDownRight, Download, Mail } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { GitHubIcon, LinkedInIcon } from './Icons';
 import { EASE_EDITORIAL } from '../lib/motion';
@@ -10,8 +10,6 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
-  const [customPortraitUrl, setCustomPortraitUrl] = useState<string>('/images/garvi-portrait.png');
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const heroStageRef = useRef<HTMLDivElement | null>(null);
 
   const { scrollYProgress } = useScroll({
@@ -42,13 +40,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
   const handleHeroMouseLeave = () => {
     cursorRawX.set(0);
     cursorRawY.set(0);
-  };
-
-  const handlePortraitPreview = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    setCustomPortraitUrl(url);
   };
 
   const scrollToSection = (id: string) => {
@@ -118,11 +109,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
                 initial={{ opacity: 0, y: 36, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.9, delay: 0.3, ease: EASE_EDITORIAL }}
-                className="relative z-30 -mt-24 sm:-mt-38 lg:-mt-52 w-[310px] sm:w-[430px] lg:w-[530px] aspect-[680/778] flex items-end justify-center pointer-events-none"
+                className="relative z-30 -mt-24 sm:-mt-38 lg:-mt-52 w-[310px] sm:w-[430px] lg:w-[530px] aspect-[661/778] flex items-end justify-center pointer-events-none"
               >
                 <motion.img
                   style={{ y: portraitShiftY }}
-                  src={customPortraitUrl}
+                  src="/images/garvi-portrait.png"
                   alt="Garvi Yadav portrait merged with GARVI typography"
                   className="w-full h-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(25,36,27,0.28)]"
                 />
@@ -180,26 +171,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
                 <div className="text-[#E5E7E0]/75">SYSTEMS × APPLIED AI</div>
               </motion.div>
 
-              {/* Replaceable Portrait Upload Trigger */}
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                onChange={handlePortraitPreview}
-                className="hidden"
-                aria-label="Upload custom editorial portrait preview"
-              />
-              <motion.button
-                type="button"
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                onClick={() => fileInputRef.current?.click()}
-                className="absolute bottom-4 right-4 sm:right-6 z-40 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#29392D]/80 hover:bg-[#29392D] text-[#F7F7F3] border border-[#F7F7F3]/25 font-mono-tech text-[10px] uppercase tracking-wider transition-colors cursor-pointer"
-                title="Upload a custom cutout PNG or portrait photo to preview"
-              >
-                <Upload className="w-3 h-3" />
-                Change Photo
-              </motion.button>
             </motion.div>
 
             {/* LAYER 3 (FRONT, z-30): Semi-translucent Olive "GARVI" Merge Over Upper Hair/Crown so Subject Appears Behind & Merged Through the Letters */}
