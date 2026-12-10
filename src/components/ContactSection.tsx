@@ -96,11 +96,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-14 sm:mb-20 border-b border-[#798568]/25">
           <div className="inline-flex items-center gap-3 font-mono-tech text-xs uppercase tracking-[0.18em] text-[#798568]">
             <span className="w-2 h-2 rounded-full bg-[#798568]" />
-            <span>06 // GET IN TOUCH</span>
+            <span>05 // GET IN TOUCH</span>
           </div>
-          <div className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.15em] text-[#29392D]">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            {PROFILE.availability}
+          <div className="font-mono-tech text-xs uppercase tracking-[0.15em] text-[#29392D]/70">
+            Direct Inquiry &amp; Collaboration
           </div>
         </div>
 
@@ -109,12 +108,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
           <div className="lg:col-span-6 space-y-8">
             <div className="space-y-1">
               <MaskedReveal>
-                <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.04] text-[#29392D]">
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[#29392D]">
                   Let’s engineer
                 </h2>
               </MaskedReveal>
               <MaskedReveal delay={0.1}>
-                <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.04] text-[#798568]">
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[#798568]">
                   something meaningful.
                 </h2>
               </MaskedReveal>
@@ -238,7 +237,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                   <div className="w-12 h-12 rounded-full bg-[#29392D] text-[#F7F7F3] flex items-center justify-center mx-auto">
                     <Check className="w-5 h-5" />
                   </div>
-                  <h3 className="font-display text-2xl font-bold text-[#222222]">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#222222]">
                     Message sent successfully
                   </h3>
                   <p className="text-sm text-[#222222]/75 max-w-md mx-auto leading-relaxed">

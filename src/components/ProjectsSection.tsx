@@ -54,7 +54,7 @@ export const ProjectsSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
           <div className="lg:col-span-7">
             <MaskedReveal>
-              <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.05] text-[#29392D]">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[#29392D]">
                 Engineering ideas into reality.
               </h2>
             </MaskedReveal>
@@ -134,7 +134,7 @@ export const ProjectsSection: React.FC = () => {
                       <div className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#798568] mb-2">
                         {project.category}
                       </div>
-                      <h3 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#29392D]">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#29392D]">
                         {project.name}
                       </h3>
                       <p className="font-display text-lg font-medium text-[#798568] mt-1.5">

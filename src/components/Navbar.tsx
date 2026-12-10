@@ -14,10 +14,9 @@ interface NavbarProps {
 const NAV_ITEMS = [
   { num: '01', label: 'About', target: 'about' },
   { num: '02', label: 'Experience & Education', target: 'background' },
-  { num: '03', label: 'Expertise', target: 'expertise' },
+  { num: '03', label: 'Skills & Capabilities', target: 'capabilities' },
   { num: '04', label: 'Selected Projects', target: 'projects' },
-  { num: '05', label: 'Capabilities', target: 'capabilities' },
-  { num: '06', label: 'Contact', target: 'contact' },
+  { num: '05', label: 'Contact', target: 'contact' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
@@ -99,27 +98,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             </span>
           </div>
 
-          {/* Upper-right: Minimal Links, Résumé & ©2026 */}
+          {/* Upper-right: Résumé & ©2026 */}
           <div className="flex items-center gap-3 sm:gap-5">
-            <nav className="hidden lg:flex items-center gap-6 mr-1">
-              {[
-                { label: 'About', target: 'about' },
-                { label: 'Experience', target: 'background' },
-                { label: 'Expertise', target: 'expertise' },
-                { label: 'Selected Projects', target: 'projects' },
-                { label: 'Capabilities', target: 'capabilities' },
-              ].map((item) => (
-                <button
-                  key={item.target}
-                  type="button"
-                  onClick={() => handleNavigate(item.target)}
-                  className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#222222]/70 hover:text-[#222222] transition-colors cursor-pointer"
-                >
-                  {item.label}
-                </button>
-              ))}
-            </nav>
-
             <motion.button
               type="button"
               whileHover={{ scale: 1.03 }}

@@ -62,7 +62,7 @@ export const ProjectCaseStudy: React.FC = () => {
             <div className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#798568]">
               {project.category}
             </div>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.05]">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.06]">
               {project.name}
             </h1>
             <p className="font-display text-xl sm:text-2xl text-[#29392D] font-medium">
@@ -139,7 +139,9 @@ export const ProjectCaseStudy: React.FC = () => {
               <div className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#798568]">
                 01 // Problem Statement
               </div>
-              <h2 className="font-display text-2xl font-bold">Core Engineering Challenge</h2>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.06]">
+                Core Engineering Challenge
+              </h2>
               <p className="text-base text-[#222222]/80 leading-relaxed">
                 {project.caseStudy.problemStatement}
               </p>
@@ -149,7 +151,9 @@ export const ProjectCaseStudy: React.FC = () => {
               <div className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#798568]">
                 02 // Proposed Solution
               </div>
-              <h2 className="font-display text-2xl font-bold">Architectural Approach</h2>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.06]">
+                Architectural Approach
+              </h2>
               <p className="text-base text-[#222222]/80 leading-relaxed">
                 {project.caseStudy.proposedSolution}
               </p>
@@ -162,7 +166,7 @@ export const ProjectCaseStudy: React.FC = () => {
               <div className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#798568] mb-2">
                 03 // Key Functionalities
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.06]">
                 Implemented vs. Proposed Scope
               </h2>
             </div>
@@ -208,7 +212,7 @@ export const ProjectCaseStudy: React.FC = () => {
               <div className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#798568] mb-2">
                 04 // System Architecture
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.06]">
                 Layered Technical Blueprint
               </h2>
               <p className="text-base text-[#222222]/75 mt-2 max-w-3xl">
@@ -227,7 +231,9 @@ export const ProjectCaseStudy: React.FC = () => {
                     <Layers className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="font-display font-bold text-lg mb-2">{layer.name}</h3>
+                    <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight mb-2">
+                      {layer.name}
+                    </h3>
                     <p className="text-xs text-[#E5E7E0]/85 leading-relaxed">{layer.detail}</p>
                   </div>
                 </div>
@@ -241,7 +247,9 @@ export const ProjectCaseStudy: React.FC = () => {
               <div className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#798568]">
                 05 // AI &amp; Analytical Integration
               </div>
-              <h3 className="font-display text-xl font-bold">Applied Intelligence</h3>
+              <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight">
+                Applied Intelligence
+              </h3>
               <p className="text-sm text-[#222222]/80 leading-relaxed">
                 {project.caseStudy.aiIntegration}
               </p>
@@ -251,7 +259,9 @@ export const ProjectCaseStudy: React.FC = () => {
               <div className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#798568]">
                 06 // Impact &amp; Value
               </div>
-              <h3 className="font-display text-xl font-bold">Domain Significance</h3>
+              <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight">
+                Domain Significance
+              </h3>
               <p className="text-sm text-[#222222]/80 leading-relaxed">
                 {project.caseStudy.socialOrDomainImpact}
               </p>
@@ -261,7 +271,9 @@ export const ProjectCaseStudy: React.FC = () => {
               <div className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#798568]">
                 07 // Future Development
               </div>
-              <h3 className="font-display text-xl font-bold">Engineering Roadmap</h3>
+              <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight">
+                Engineering Roadmap
+              </h3>
               <ul className="space-y-2 text-sm text-[#222222]/80 leading-relaxed">
                 {project.caseStudy.futureDevelopment.map((next) => (
                   <li key={next} className="flex items-start gap-2">

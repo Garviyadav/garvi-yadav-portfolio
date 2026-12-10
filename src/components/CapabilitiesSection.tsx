@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { CAPABILITIES } from '../data/portfolioData';
+import { CAPABILITIES, TOOLING_AND_EXPOSURE } from '../data/portfolioData';
 import { EASE_EDITORIAL } from '../lib/motion';
 import { MaskedReveal, Reveal } from './MotionPrimitives';
 
@@ -140,31 +140,31 @@ export const CapabilitiesSection: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-14 sm:mb-20 border-b border-[#F7F7F3]/15">
           <div className="inline-flex items-center gap-3 font-mono-tech text-xs uppercase tracking-[0.18em] text-[#A5AE98]">
             <span className="w-2 h-2 rounded-full bg-[#A5AE98]" />
-            <span>05 // ENGINEERING CAPABILITIES</span>
+            <span>03 // SKILLS &amp; CAPABILITIES</span>
           </div>
           <div className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#E5E7E0]/70">
-            Systems · Intelligence · Execution
+            Domains · Core Stack · Architecture
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
           <div className="lg:col-span-7">
             <MaskedReveal>
-              <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.06]">
-                What I bring to the table.
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.06]">
+                What I build &amp; bring to the table.
               </h2>
             </MaskedReveal>
           </div>
           <Reveal delay={0.1} className="lg:col-span-5 flex items-end">
             <p className="text-base text-[#E5E7E0]/80 leading-relaxed">
-              Structured engineering capabilities focused on turning ambiguous technical problems
-              into production-ready software and applied AI workflows.
+              Every engineering domain, capability, and production technology I work with—unified in
+              one interactive index.
             </p>
           </Reveal>
         </div>
 
-        {/* Interactive Featured Capability Spotlight (Desktop & Tablet) */}
-        <div className="mb-14 grid grid-cols-1 lg:grid-cols-12 gap-6 bg-[#1E2B21] border border-[#F7F7F3]/12 p-5 sm:p-8">
+        {/* Single Unified Interactive Skills & Capabilities Workspace */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-[#1E2B21] border border-[#F7F7F3]/12 p-5 sm:p-8">
           <div className="lg:col-span-5 space-y-1.5">
             {CAPABILITIES.map((cap, idx) => {
               const selected = idx === activeIdx;
@@ -204,15 +204,15 @@ export const CapabilitiesSection: React.FC = () => {
             className="lg:col-span-7 bg-[#F7F7F3] text-[#222222] p-6 sm:p-8 flex flex-col justify-between gap-6"
           >
             <div>
-              <div className="flex items-center justify-between border-b border-[#222222]/10 pb-4 mb-4">
-                <span className="font-display text-3xl font-bold text-[#798568]">
+              <div className="flex items-center justify-between gap-4 border-b border-[#222222]/10 pb-4 mb-4">
+                <span className="font-display text-2xl sm:text-3xl font-bold text-[#798568] shrink-0">
                   {activeCap.number}
                 </span>
-                <span className="font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#29392D]">
+                <span className="font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#29392D] text-right">
                   {activeCap.architectureTag}
                 </span>
               </div>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight mb-3">
+              <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight mb-3">
                 {activeCap.title}
               </h3>
               <p className="text-sm sm:text-base text-[#222222]/80 leading-relaxed">
@@ -221,16 +221,16 @@ export const CapabilitiesSection: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-              <div className="sm:col-span-7 bg-[#EFECE4]/80 border border-[#222222]/10 p-3">
+              <div className="sm:col-span-6 bg-[#EFECE4]/80 border border-[#222222]/10 p-3">
                 <CapabilityVisual number={activeCap.number} />
               </div>
-              <div className="sm:col-span-5 flex flex-wrap gap-2">
-                {activeCap.focusAreas.map((area) => (
+              <div className="sm:col-span-6 flex flex-wrap gap-2 content-start">
+                {activeCap.skills.map((skill) => (
                   <span
-                    key={area}
-                    className="font-mono-tech text-[10px] uppercase tracking-wider px-2.5 py-1.5 bg-[#E5E7E0]/75 text-[#29392D]"
+                    key={skill}
+                    className="font-mono-tech text-[11px] uppercase tracking-wider px-2.5 py-1.5 bg-[#E5E7E0]/75 text-[#29392D]"
                   >
-                    {area}
+                    {skill}
                   </span>
                 ))}
               </div>
@@ -238,58 +238,40 @@ export const CapabilitiesSection: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* All Six Numbered Engineering Capability Cards (Asymmetrical Alternating Surface) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-          {CAPABILITIES.map((cap, idx) => {
-            const warmSand = idx % 2 === 1;
-            return (
-              <motion.article
-                key={cap.number}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 'some' }}
-                transition={{ duration: 0.55, delay: (idx % 3) * 0.08, ease: EASE_EDITORIAL }}
-                whileHover={{ y: -5 }}
-                onClick={() => setActiveIdx(idx)}
-                className={`group p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 cursor-pointer border ${
-                  warmSand
-                    ? 'bg-[#EFECE4] text-[#222222] border-[#A5AE98]/30'
-                    : 'bg-[#F7F7F3] text-[#222222] border-[#F7F7F3]/15'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#222222]/12">
-                    <span className="font-display text-2xl sm:text-3xl font-bold text-[#798568]">
-                      {cap.number}
-                    </span>
-                    <span className="font-mono-tech text-[9px] uppercase tracking-[0.14em] text-[#29392D]/75">
-                      {cap.architectureTag}
-                    </span>
-                  </div>
+        {/* Concise Developer Tooling & Simulation Stack Bar */}
+        <Reveal className="mt-8 p-6 sm:p-8 bg-[#1E2B21] border border-[#F7F7F3]/12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2.5">
+            <div className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#A5AE98]">
+              Developer Tools &amp; Platforms
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {TOOLING_AND_EXPOSURE.developerTools.map((tool) => (
+                <span
+                  key={tool}
+                  className="font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1.5 bg-[#29392D] border border-[#A5AE98]/30 text-[#F7F7F3]"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </div>
 
-                  <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#222222] mb-3">
-                    {cap.title}
-                  </h3>
-
-                  <p className="text-sm text-[#222222]/78 leading-relaxed mb-5">
-                    {cap.description}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#222222]/10">
-                  {cap.focusAreas.map((area) => (
-                    <span
-                      key={area}
-                      className="font-mono-tech text-[10px] uppercase tracking-wider px-2.5 py-1 bg-[#798568]/15 text-[#29392D]"
-                    >
-                      {area}
-                    </span>
-                  ))}
-                </div>
-              </motion.article>
-            );
-          })}
-        </div>
+          <div className="space-y-2.5 lg:text-right">
+            <div className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#A5AE98]">
+              {TOOLING_AND_EXPOSURE.complementaryTitle}
+            </div>
+            <div className="flex flex-wrap lg:justify-end gap-2">
+              {TOOLING_AND_EXPOSURE.complementarySkills.map((skill) => (
+                <span
+                  key={skill}
+                  className="font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1.5 border border-[#798568]/60 text-[#E5E7E0]"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

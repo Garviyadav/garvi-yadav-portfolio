@@ -6,7 +6,6 @@ import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { ContactSection } from './components/ContactSection';
 import { CursorFollower } from './components/CursorFollower';
 import { ExperienceEducationSection } from './components/ExperienceEducationSection';
-import { ExpertiseSection } from './components/ExpertiseSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { ScrollProgressBar } from './components/MotionPrimitives';
@@ -42,9 +41,8 @@ const HomePage: React.FC<{ onOpenResume: () => void }> = ({ onOpenResume }) => (
     <HeroSection onOpenResume={onOpenResume} />
     <AboutSection />
     <ExperienceEducationSection />
-    <ExpertiseSection />
-    <ProjectsSection />
     <CapabilitiesSection />
+    <ProjectsSection />
     <ContactSection onOpenResume={onOpenResume} />
   </main>
 );

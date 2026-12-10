@@ -39,12 +39,12 @@ export const ExperienceEducationSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
           <div className="lg:col-span-7 space-y-1">
             <MaskedReveal>
-              <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#29392D]">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[#29392D]">
                 Grounded in fundamentals.
               </h2>
             </MaskedReveal>
             <MaskedReveal delay={0.1}>
-              <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#798568]">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[#798568]">
                 Tested in real systems.
               </h2>
             </MaskedReveal>
@@ -105,7 +105,7 @@ export const ExperienceEducationSection: React.FC = () => {
                     <span className="font-mono-tech text-xs text-[#798568]">{item.period}</span>
                   </div>
 
-                  <h3 className="font-display text-2xl sm:text-[1.65rem] font-bold tracking-tight text-[#29392D]">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#29392D]">
                     {item.role}
                   </h3>
                   <div className="font-mono-tech text-xs uppercase tracking-wider text-[#798568] mt-1 mb-4">
@@ -156,7 +156,9 @@ export const ExperienceEducationSection: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-baseline justify-between gap-2 mb-1.5">
-                      <h3 className="font-display text-lg font-bold">{edu.institution}</h3>
+                      <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight">
+                        {edu.institution}
+                      </h3>
                       <span
                         className={`font-mono-tech text-[11px] shrink-0 ${
                           idx === 0 ? 'text-[#A5AE98]' : 'text-[#798568]'

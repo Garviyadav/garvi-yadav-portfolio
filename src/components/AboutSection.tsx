@@ -1,12 +1,9 @@
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
-import { ArrowUpRight, Cpu, Database, Layers, Workflow } from 'lucide-react';
 import { ABOUT_COPY } from '../data/portfolioData';
 import { EASE_EDITORIAL } from '../lib/motion';
 import { MaskedReveal, OrganicOliveShape, Reveal } from './MotionPrimitives';
 import aboutPortraitImg from '../assets/images/garvi-about.jpg';
-
-const PILLAR_ICONS = [Layers, Cpu, Database, Workflow];
 
 const AboutPortrait3D: React.FC = () => {
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -183,12 +180,12 @@ export const AboutSection: React.FC = () => {
           <div className="lg:col-span-7 space-y-8">
             <div className="space-y-1">
               <MaskedReveal>
-                <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#29392D]">
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[#29392D]">
                   {ABOUT_COPY.headingLine1}
                 </h2>
               </MaskedReveal>
               <MaskedReveal delay={0.1}>
-                <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#798568]">
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-[#798568]">
                   {ABOUT_COPY.headingLine2}
                 </h2>
               </MaskedReveal>
@@ -222,55 +219,6 @@ export const AboutSection: React.FC = () => {
               <span>Jaipur · Building Globally</span>
               <span className="w-4 h-[1px] bg-[#798568]/60" />
             </Reveal>
-          </div>
-        </div>
-
-        {/* Asymmetrical Editorial Focus Strips (Replacing Plain 4-Box Grid) */}
-        <div className="mt-20 sm:mt-24 pt-12 border-t border-[#798568]/25">
-          <div className="flex items-center justify-between mb-8">
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#798568]">
-              Core Engineering Pillars
-            </span>
-            <span className="font-mono-tech text-[11px] text-[#29392D]/60">01 — 04</span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
-            {ABOUT_COPY.pillars.map((pillar, index) => {
-              const Icon = PILLAR_ICONS[index];
-              const isOffset = index % 2 === 1;
-              return (
-                <motion.div
-                  key={pillar.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 'some' }}
-                  transition={{ duration: 0.55, delay: index * 0.08, ease: EASE_EDITORIAL }}
-                  whileHover={{ x: 4 }}
-                  className={`group relative overflow-hidden p-6 sm:p-7 border border-[#798568]/25 transition-all duration-300 ${
-                    isOffset
-                      ? 'bg-[#EFECE4]/70 hover:bg-[#29392D] hover:text-[#F7F7F3]'
-                      : 'bg-white hover:bg-[#29392D] hover:text-[#F7F7F3]'
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-center gap-4">
-                      <span className="font-display text-2xl font-bold text-[#798568] group-hover:text-[#A5AE98] transition-colors">
-                        {pillar.index}
-                      </span>
-                      <div className="w-9 h-9 rounded-full border border-[#798568]/30 group-hover:border-[#A5AE98]/40 flex items-center justify-center text-[#29392D] group-hover:text-[#F7F7F3] transition-colors">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                    </div>
-                    <ArrowUpRight className="w-4 h-4 text-[#798568] opacity-50 group-hover:opacity-100 group-hover:text-[#A5AE98] transition-all" />
-                  </div>
-
-                  <h3 className="font-display text-xl font-bold tracking-tight mt-5 mb-2">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm opacity-75 leading-relaxed">{pillar.caption}</p>
-                </motion.div>
-              );
-            })}
           </div>
         </div>
       </div>

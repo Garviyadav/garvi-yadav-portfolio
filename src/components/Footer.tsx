@@ -15,7 +15,7 @@ export const Footer: React.FC = () => {
             <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#A5AE98] mb-2">
               Software Engineer · Full Stack &amp; AI
             </div>
-            <div className="font-display font-bold text-3xl sm:text-5xl tracking-tight text-[#F7F7F3]">
+            <div className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#F7F7F3]">
               {PROFILE.fullName}
             </div>
           </div>

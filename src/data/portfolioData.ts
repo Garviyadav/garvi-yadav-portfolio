@@ -41,20 +41,12 @@ export interface ProjectItem {
   caseStudy: ProjectCaseStudy;
 }
 
-export interface SkillCategory {
-  id: string;
-  index: string;
-  title: string;
-  summary: string;
-  skills: string[];
-}
-
 export interface CapabilityItem {
   number: string;
   title: string;
   description: string;
   architectureTag: string;
-  focusAreas: string[];
+  skills: string[];
 }
 
 export interface ExperienceItem {
@@ -102,31 +94,9 @@ export const ABOUT_COPY = {
   headingLine2: 'Technology defines my work.',
   paragraphs: [
     'I’m Garvi Yadav, a Full Stack Developer and AI Engineer with a foundation in Computer Science and Engineering.',
-    'My work sits at the intersection of software engineering, artificial intelligence and data science—building scalable applications, API integrations, Generative AI systems and predictive analytics.',
-    'I believe in learning by building, taking ownership of engineering challenges and shipping resilient systems.',
+    'My work sits at the intersection of software engineering, artificial intelligence, and data science—building scalable applications, API integrations, Generative AI systems, and predictive analytics.',
+    'I believe in learning by building, taking ownership of engineering challenges, and shipping resilient systems.',
     'Always curious. Always building. Always evolving.',
-  ],
-  pillars: [
-    {
-      index: '01',
-      title: 'Full Stack Engineering',
-      caption: 'Responsive React / Next.js interfaces paired with FastAPI & Node.js services.',
-    },
-    {
-      index: '02',
-      title: 'Artificial Intelligence',
-      caption: 'OpenAI & Gemini LLM integration, NLP pipelines, prompt design and validation.',
-    },
-    {
-      index: '03',
-      title: 'Data Science',
-      caption: 'Time-series forecasting (ARIMA, SARIMA, Prophet) and Scikit-learn modelling.',
-    },
-    {
-      index: '04',
-      title: 'Intelligent Automation',
-      caption: 'Multi-step agentic workflows and forensic pipelines reducing operational friction.',
-    },
   ],
 };
 
@@ -177,17 +147,18 @@ export const CERTIFICATIONS: CertificationItem[] = [
   { title: 'Data Visualization with Python', issuer: 'IBM' },
 ];
 
-export const CORE_SKILLS: SkillCategory[] = [
+export const CAPABILITIES: CapabilityItem[] = [
   {
-    id: 'frontend',
-    index: '01',
-    title: 'Frontend Development',
-    summary: 'Component-driven interfaces, smooth motion choreography, state orchestration, and responsive web architecture.',
+    number: '01',
+    title: 'Full Stack Development',
+    description:
+      'Building responsive, component-driven web applications with clean state management, motion choreography, and production backend integration.',
+    architectureTag: 'FRONTEND & APPLICATION LAYER',
     skills: [
       'React.js',
       'Next.js',
-      'JavaScript',
       'TypeScript',
+      'JavaScript',
       'HTML5',
       'CSS3',
       'Tailwind CSS',
@@ -196,77 +167,87 @@ export const CORE_SKILLS: SkillCategory[] = [
     ],
   },
   {
-    id: 'backend',
-    index: '02',
-    title: 'Backend Development',
-    summary: 'High-throughput service layers, ORM modeling, cryptographic integrity, and RESTful contract design.',
-    skills: [
-      'Python',
-      'Node.js',
-      'Express.js',
-      'FastAPI',
-      'SQLAlchemy',
-      'REST APIs',
-      'OpenAPI',
-      'AES-256 / SHA-256',
-      'Backend Integration',
-    ],
-  },
-  {
-    id: 'ai',
-    index: '03',
-    title: 'Artificial Intelligence',
-    summary: 'Applied LLM engineering, response validation, multi-step agentic pipelines, and structured prompting.',
+    number: '02',
+    title: 'Generative AI & LLMs',
+    description:
+      'Engineering reliable LLM applications using OpenAI and Google Gemini APIs, structured prompting, semantic retrieval, and response validation.',
+    architectureTag: 'GENERATIVE AI & NLP PIPELINES',
     skills: [
       'Generative AI',
-      'Agentic AI',
       'Large Language Models',
       'Natural Language Processing',
       'Prompt Engineering',
       'OpenAI APIs',
       'Google Gemini',
-      'AI Workflow Automation',
+      'RAG Pipelines',
     ],
   },
   {
-    id: 'ml',
-    index: '04',
-    title: 'Machine Learning & Data Science',
-    summary: 'Empirical forecasting, supervised modelling, and interactive data exploration.',
+    number: '03',
+    title: 'Agentic AI & Automation',
+    description:
+      'Designing multi-step AI workflows that coordinate specialized agents, delegate subtasks across tools, and maintain observable execution state.',
+    architectureTag: 'MULTI-AGENT ORCHESTRATION',
     skills: [
+      'Agentic AI',
+      'AI Workflow Automation',
+      'Multi-Agent Systems',
+      'Task Delegation',
+      'Tool Orchestration',
+      'Human-in-the-Loop',
+    ],
+  },
+  {
+    number: '04',
+    title: 'Machine Learning & Data Science',
+    description:
+      'Developing predictive modeling pipelines, statistical time-series forecasts, and interactive financial and analytical dashboards.',
+    architectureTag: 'PREDICTIVE MODELING & ANALYTICS',
+    skills: [
+      'Python',
       'Pandas',
       'NumPy',
       'Scikit-learn',
-      'Predictive Modelling',
-      'Statistical Forecasting',
       'ARIMA',
       'SARIMA',
       'Prophet',
-      'Data Analysis',
       'Plotly',
       'Streamlit',
     ],
   },
   {
-    id: 'databases',
-    index: '05',
-    title: 'Databases & Caching',
-    summary: 'Relational schemas, document storage, and in-memory key-value stores for transactional & AI workloads.',
-    skills: ['SQL', 'MySQL', 'MongoDB', 'Redis'],
+    number: '05',
+    title: 'Backend APIs & Databases',
+    description:
+      'Architecting modular REST services, ORM schemas, cryptographic integrity sealing, and high-speed relational, document, and cache storage.',
+    architectureTag: 'SERVICES, APIS & PERSISTENCE',
+    skills: [
+      'FastAPI',
+      'Node.js',
+      'Express.js',
+      'SQLAlchemy',
+      'REST APIs',
+      'OpenAPI',
+      'SQL / MySQL',
+      'MongoDB',
+      'Redis',
+      'AES-256 / SHA-256',
+    ],
   },
   {
-    id: 'tools',
-    index: '06',
-    title: 'Development Tools & Platforms',
-    summary: 'Version control, API verification, terminal tooling, cloud deployment, and developer environments.',
-    skills: ['Git', 'GitHub', 'Postman', 'Render', 'Vercel', 'Rich', 'IntelliJ IDEA', 'VS Code'],
+    number: '06',
+    title: 'Cybersecurity & Network Intelligence',
+    description:
+      'Pairing multithreaded packet inspection with AI-assisted post-capture forensic summaries to surface traffic anomalies and diagnostics.',
+    architectureTag: 'PACKET FORENSICS & TELEMETRY',
+    skills: ['Scapy', 'Rich', 'PCAP & CSV Exports', 'TCP / UDP / ICMP Analysis', 'Gemini Forensics'],
   },
 ];
 
-export const ADDITIONAL_EXPOSURE = {
-  title: 'Additional Technical Exposure',
-  subtitle: 'Applied during the Commonwealth Bank Software Engineering Job Simulation, kept distinct from core production stack.',
-  skills: ['C#', '.NET', 'xUnit testing'],
+export const TOOLING_AND_EXPOSURE = {
+  developerTools: ['Git', 'GitHub', 'Postman', 'Render', 'Vercel', 'VS Code', 'IntelliJ IDEA'],
+  complementaryTitle: 'Simulation Exposure (Commonwealth Bank)',
+  complementarySkills: ['C#', '.NET', 'xUnit testing'],
 };
 
 export const PROJECTS: ProjectItem[] = [
@@ -384,7 +365,7 @@ export const PROJECTS: ProjectItem[] = [
         'Multithreaded packet capture and inspection across TCP, UDP, and ICMP protocols using Scapy and Rich.',
         'Interactive Streamlit + Pandas dashboard visualizing protocol distributions, traffic summaries, and CSV upload analysis.',
         'One-click CSV and PCAP export pipeline for offline auditing and reproducible workflows.',
-        'Gemini API post-capture forensic analysis module summarizing anomalies, threat indicators, and log behaviour.',
+        'Gemini API post-capture forensic analysis module summarizing anomalies, threat indicators, and log behavior.',
       ],
       systemArchitecture: {
         summary:
@@ -429,11 +410,11 @@ export const PROJECTS: ProjectItem[] = [
     statusTone: 'completed',
     headline: 'Making sense of unpredictable data.',
     description:
-      'An interactive cryptocurrency analytics platform using statistical forecasting models to analyse historical market behaviour and generate data-driven price predictions.',
+      'An interactive cryptocurrency analytics platform using statistical forecasting models to analyze historical market behavior and generate data-driven price predictions.',
     capabilitiesHeading: 'Key capabilities',
     capabilities: [
       'Cryptocurrency market analysis',
-      'Historical data visualisation',
+      'Historical data visualization',
       'ARIMA, SARIMA and Prophet forecasting',
       'Model performance comparison',
       'Interactive financial charts',
@@ -456,14 +437,14 @@ export const PROJECTS: ProjectItem[] = [
       ],
       systemArchitecture: {
         summary:
-          'Data ingestion, statistical modelling, and interactive visualization unified inside a reproducible Python analytics pipeline.',
+          'Data ingestion, statistical modeling, and interactive visualization unified inside a reproducible Python analytics pipeline.',
         layers: [
           {
             name: 'Market Data Connector',
             detail: 'CoinGecko REST API client with clean resampling and missing-value handling.',
           },
           {
-            name: 'Statistical Modelling Engine',
+            name: 'Statistical Modeling Engine',
             detail: 'Parallel fitting and backtesting across ARIMA, SARIMA, and Meta Prophet pipelines.',
           },
           {
@@ -477,7 +458,7 @@ export const PROJECTS: ProjectItem[] = [
         ],
       },
       aiIntegration:
-        'Applies classical statistical time-series decomposition (ARIMA/SARIMA) alongside additive trend-seasonality modelling (Prophet) to quantify uncertainty bands rather than presenting single-point guesses.',
+        'Applies classical statistical time-series decomposition (ARIMA/SARIMA) alongside additive trend-seasonality modeling (Prophet) to quantify uncertainty bands rather than presenting single-point guesses.',
       socialOrDomainImpact:
         'Demonstrates disciplined empirical evaluation in financial ML: Prophet achieved a recorded historical Bitcoin forecasting MAPE of 9.22% during project evaluation, strictly documented as a historical benchmark rather than financial advice or future certainty.',
       futureDevelopment: [
@@ -499,14 +480,14 @@ export const PROJECTS: ProjectItem[] = [
     statusTone: 'in-development',
     headline: 'Connecting talent with opportunity through intelligence.',
     description:
-      'An intelligent recruitment platform designed to analyse résumés, compare candidate profiles against job descriptions, identify skill gaps and provide personalised recommendations.',
+      'An intelligent recruitment platform designed to analyze résumés, compare candidate profiles against job descriptions, identify skill gaps, and provide personalized recommendations.',
     capabilitiesHeading: 'Planned capabilities',
     capabilities: [
       'AI-powered résumé analysis',
       'Job description matching',
       'Candidate compatibility scoring',
       'Skill gap identification',
-      'Personalised recommendations',
+      'Personalized recommendations',
       'Interactive recruitment dashboard',
     ],
     stack: ['React', 'Node.js', 'NLP', 'LLM Integration', 'MongoDB'],
@@ -634,14 +615,14 @@ export const PROJECTS: ProjectItem[] = [
     statusTone: 'concept',
     headline: 'Transforming documents into conversations.',
     description:
-      'A conceptual AI-powered document intelligence platform allowing users to upload documents, ask contextual questions and extract meaningful insights grounded in source passages.',
+      'A conceptual AI-powered document intelligence platform allowing users to upload documents, ask contextual questions, and extract meaningful insights grounded in source passages.',
     capabilitiesHeading: 'Proposed capabilities',
     capabilities: [
       'Document ingestion',
       'Semantic search',
       'Retrieval-Augmented Generation',
       'Context-aware question answering',
-      'Document summarisation',
+      'Document summarization',
       'Source-based responses',
     ],
     stack: ['Python', 'FastAPI', 'Next.js', 'Vector Databases', 'LLM APIs'],
@@ -693,56 +674,5 @@ export const PROJECTS: ProjectItem[] = [
       disclaimer:
         'DocuMind AI is presented strictly as a conceptual RAG project and interactive interface exploration.',
     },
-  },
-];
-
-export const CAPABILITIES: CapabilityItem[] = [
-  {
-    number: '01',
-    title: 'Full Stack Development',
-    description:
-      'Building responsive, scalable and functional web applications with React.js, Next.js, TypeScript, Framer Motion, backend systems, REST APIs and SQL/NoSQL databases.',
-    architectureTag: 'REACT / NEXT.JS / FASTAPI / NODE.JS',
-    focusAreas: ['Component Architecture', 'Framer Motion', 'RESTful Systems', 'SQL, MySQL & MongoDB'],
-  },
-  {
-    number: '02',
-    title: 'Generative AI Development',
-    description:
-      'Developing intelligent applications using OpenAI GPT & Google Gemini APIs, prompt engineering, response validation and contextual information processing.',
-    architectureTag: 'LLMS / OPENAI / GEMINI / NLP',
-    focusAreas: ['Prompt Engineering', 'Response Validation', 'Grounded Synthesis', 'AI Interfaces'],
-  },
-  {
-    number: '03',
-    title: 'Agentic AI & Intelligent Automation',
-    description:
-      'Exploring and developing multi-step AI workflows that automate repetitive tasks, coordinate intelligent agents and orchestrate structured reasoning across tools.',
-    architectureTag: 'MULTI-AGENT / WORKFLOW AUTOMATION',
-    focusAreas: ['Task Delegation', 'Tool Orchestration', 'Execution Telemetry', 'Human-in-the-Loop'],
-  },
-  {
-    number: '04',
-    title: 'Machine Learning & Data Science',
-    description:
-      'Designing analytical pipelines, Scikit-learn models, statistical forecasting (ARIMA, SARIMA, Prophet) and interactive Plotly/Streamlit visualisations.',
-    architectureTag: 'SCIKIT-LEARN / PANDAS / PROPHET / PLOTLY',
-    focusAreas: ['Time-Series Forecasting', 'Predictive Modelling', 'Backtesting', 'Visual Analytics'],
-  },
-  {
-    number: '05',
-    title: 'API Architecture & Backend Integration',
-    description:
-      'Engineering clean, modular backend services with FastAPI, SQLAlchemy, Express.js and Redis caching that bridge databases, external APIs and AI inference engines.',
-    architectureTag: 'FASTAPI / SQLALCHEMY / REDIS / OPENAPI',
-    focusAreas: ['Endpoint Contracts', 'Data Serialization', 'Cryptographic Sealing', 'Modular Services'],
-  },
-  {
-    number: '06',
-    title: 'Cybersecurity & Network Intelligence',
-    description:
-      'Combining multithreaded Scapy packet inspection with Gemini AI post-capture forensic analysis to surface traffic patterns, threats and actionable diagnostics.',
-    architectureTag: 'SCAPY / PACKET FORENSICS / STREAMLIT',
-    focusAreas: ['TCP/UDP/ICMP Parsing', 'PCAP & CSV Exports', 'Threat Detection', 'AI Forensics'],
   },
 ];
